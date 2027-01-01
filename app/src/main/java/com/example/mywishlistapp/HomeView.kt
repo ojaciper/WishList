@@ -1,0 +1,94 @@
+package com.example.mywishlistapp
+
+//noinspection UsingMaterialAndMaterial3Libraries
+//noinspection UsingMaterialAndMaterial3Libraries
+//noinspection UsingMaterialAndMaterial3Libraries
+//noinspection UsingMaterialAndMaterial3Libraries
+//noinspection UsingMaterialAndMaterial3Libraries
+//noinspection UsingMaterialAndMaterial3Libraries
+import android.annotation.SuppressLint
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.Card
+import androidx.compose.material.FloatingActionButton
+import androidx.compose.material.Icon
+import androidx.compose.material.Scaffold
+import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import com.example.mywishlistapp.data.DummyWish
+import com.example.mywishlistapp.data.Wish
+
+@SuppressLint("UnusedMaterialScaffzwoldPaddingParameter")
+@Composable
+fun HomeView(
+    navController: NavController,
+    viewModel: WishViewModel,
+) {
+  val context = LocalContext.current
+  Scaffold(
+      modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+      topBar = {
+        AppBarView(
+            title = "WishList",
+            onNavigationIconClick = {},
+        )
+      },
+      floatingActionButton = {
+        FloatingActionButton(
+            modifier = Modifier.padding(20.dp),
+            contentColor = Color.White,
+            backgroundColor = Color.Black,
+            content = {
+              Icon(
+                  imageVector = Icons.Default.Add,
+                  contentDescription = "Add",
+              )
+            },
+            onClick = {
+              navController.navigate(Screen.AddScreen.route)
+            },
+        )
+      },
+  ) { innerPadding ->
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(innerPadding),
+    ) {
+      items(DummyWish.wishList) { wish -> WishItem(wish = wish, onClick = {}) }
+    }
+  }
+}
+
+@Composable
+fun WishItem(wish: Wish, onClick: () -> Unit) {
+  Card(
+      modifier =
+          Modifier.fillMaxWidth()
+              .padding(
+                  top = 8.dp,
+                  start = 8.dp,
+                  end = 8.dp,
+              )
+              .clickable { onClick() },
+      elevation = 10.dp,
+      backgroundColor = Color.White,
+  ) {
+    Column(modifier = Modifier.padding(10.dp)) {
+      Text(text = wish.title, color = Color.Black, fontWeight = FontWeight.ExtraBold)
+      Text(text = wish.description, color = Color.Black)
+    }
+  }
+}
